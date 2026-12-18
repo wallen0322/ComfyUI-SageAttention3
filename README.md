@@ -8,8 +8,15 @@ Strict **Sage 3 (Blackwell)** attention for ComfyUI official flows.
 
 ## Install
 1. Copy `ComfyUI-SageAttention3` into `ComfyUI/custom_nodes/`
-2. Install: `pip install sageattn3`
-3. install from repo - https://github.com/thu-ml/SageAttention/tree/main/sageattention3_blackwell
+2. `sageattn3` is not published on PyPI, so `pip install sageattn3` will fail. Compile it from the upstream repo instead:
+
+```
+git clone https://github.com/thu-ml/SageAttention
+cd SageAttention/sageattention3_blackwell
+python setup.py install
+```
+
+   Upstream requirements: `python>=3.13`, `torch>=2.8.0`, `CUDA>=12.8` (Blackwell GPUs).
 
 ## Use
 Add **Attention: Sage 3 (Blackwell)** before samplers, pass `MODEL` through, set `enable=True`.
