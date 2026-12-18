@@ -1,1 +1,2 @@
-sageattn3>=1.0.0
+# Build sageattn3 for ComfyUI's Python environment as described in README.md.
+# It is not available on PyPI.

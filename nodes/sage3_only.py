@@ -31,7 +31,11 @@ def _sdpa_to_sage3(q, k, v, attn_mask=None, dropout_p=0.0, is_causal=False, scal
 
 def _install_patch_strict():
     if not _SAGE3_AVAILABLE:
-        raise RuntimeError(f"Sage3 (sageattn3) is not available: {_SAGE3_IMPORT_ERROR}")
+        raise RuntimeError(
+            f"Could not import sageattn3: {_SAGE3_IMPORT_ERROR}. "
+            "Build sageattn3 in ComfyUI's Python environment and restart ComfyUI. "
+            "See https://github.com/wallen0322/ComfyUI-SageAttention3#install"
+        ) from _SAGE3_IMPORT_ERROR
     global _ORIG_SDPA
     if _ORIG_SDPA is None:
         _ORIG_SDPA = F.scaled_dot_product_attention
@@ -46,7 +50,7 @@ def _remove_patch():
 class Sage3AttentionOnlySwitch:
     """
     Strict Sage3-only attention backend.
-    Requires: `pip install sageattn3` (wheel with `sageattn3.api.sageattn3_blackwell`).
+    Requires a separate sageattn3 installation. See README.md for build instructions.
     """
 
     @classmethod

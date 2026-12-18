@@ -7,16 +7,25 @@ Strict **Sage 3 (Blackwell)** attention for ComfyUI official flows.
 - Prints which backend is active (toggleable)
 
 ## Install
-1. Copy `ComfyUI-SageAttention3` into `ComfyUI/custom_nodes/`
-2. `sageattn3` is not published on PyPI, so `pip install sageattn3` will fail. Compile it from the upstream repo instead:
+Copy `ComfyUI-SageAttention3` into `ComfyUI/custom_nodes/`.
 
-```
+**Install `sageattn3` separately before enabling the node.** It is unavailable on PyPI, so this node leaves it out of `requirements.txt`. ComfyUI Manager won't build it for you.
+
+Use ComfyUI's Python interpreter for both Python commands below. For Windows portable, replace `python` with the full path to `python_embeded\python.exe`.
+
+The [upstream build instructions](https://github.com/thu-ml/SageAttention/tree/main/sageattention3_blackwell#installation) list Python >= 3.13, PyTorch >= 2.8.0 and CUDA Toolkit >= 12.8 (`nvcc`). The backend also imports Triton. On a machine with a supported Blackwell GPU, run these commands outside `custom_nodes`.
+
+```sh
 git clone https://github.com/thu-ml/SageAttention
 cd SageAttention/sageattention3_blackwell
 python setup.py install
 ```
 
-   Upstream requirements: `python>=3.13`, `torch>=2.8.0`, `CUDA>=12.8` (Blackwell GPUs).
+Return to the ComfyUI directory and check that the backend imports successfully. Restart ComfyUI once the check passes.
+
+```sh
+python -c "from sageattn3.api import sageattn3_blackwell"
+```
 
 ## Use
 Add **Attention: Sage 3 (Blackwell)** before samplers, pass `MODEL` through, set `enable=True`.
